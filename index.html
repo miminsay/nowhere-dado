@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>NOWHERE — Drive</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: radial-gradient(circle at top, #1a1a1a, #000);
+      color: #eee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }.container {
+  background: rgba(10, 10, 10, 0.85);
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 24px;
+  width: 320px;
+  box-shadow: 0 0 30px rgba(0,0,0,0.8);
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 8px;
+  letter-spacing: 2px;
+}
+
+p {
+  font-size: 14px;
+  color: #aaa;
+  margin-bottom: 20px;
+}
+
+.dice {
+  font-size: 64px;
+  margin: 20px 0;
+  transition: transform 0.2s ease;
+}
+
+button {
+  background: #b30000;
+  border: none;
+  color: #fff;
+  padding: 12px 20px;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+}
+
+button:hover {
+  background: #e60000;
+}
+
+.result {
+  margin-top: 16px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.footer {
+  margin-top: 20px;
+  font-size: 11px;
+  color: #666;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>NOWHERE</h1>
+    <p>drive de acesso — role o dado</p><div id="dice" class="dice">🎲</div>
+
+<button onclick="rollDice()">GIRAR O DADO</button>
+
+<div id="result" class="result">—</div>
+
+<div class="footer">sobrevive quem aguenta</div>
+
+  </div>  <script>
+    function rollDice() {
+      const dice = document.getElementById('dice');
+      const result = document.getElementById('result');
+
+      dice.style.transform = 'rotate(20deg)';
+
+      setTimeout(() => {
+        const value = Math.floor(Math.random() * 6) + 1;
+        dice.style.transform = 'rotate(0deg)';
+        result.textContent = 'resultado: ' + value;
+      }, 200);
+    }
+  </script></body>
+</html>
